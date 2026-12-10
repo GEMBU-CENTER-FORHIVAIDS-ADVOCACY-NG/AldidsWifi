@@ -1,0 +1,11 @@
+[Unit]
+Description=Run AldidsWifi scheduler every minute
+
+[Timer]
+OnBootSec=1min
+OnCalendar=minutely
+Persistent=true
+Unit=aldidswifi-scheduler.service
+
+[Install]
+WantedBy=timers.target

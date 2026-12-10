@@ -1,0 +1,224 @@
+@import 'tailwindcss';
+
+@import 'tw-animate-css';
+
+@source '../views';
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+    --font-sans:
+        'Instrument Sans', ui-sans-serif, system-ui, sans-serif,
+        'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',
+        'Noto Color Emoji';
+
+    --radius-lg: var(--radius);
+    --radius-md: calc(var(--radius) - 1px);
+    --radius-sm: calc(var(--radius) - 2px);
+
+    --color-background: var(--background);
+    --color-foreground: var(--foreground);
+
+    --color-card: var(--card);
+    --color-card-foreground: var(--card-foreground);
+
+    --color-popover: var(--popover);
+    --color-popover-foreground: var(--popover-foreground);
+
+    --color-primary: var(--primary);
+    --color-primary-foreground: var(--primary-foreground);
+
+    --color-secondary: var(--secondary);
+    --color-secondary-foreground: var(--secondary-foreground);
+
+    --color-muted: var(--muted);
+    --color-muted-foreground: var(--muted-foreground);
+
+    --color-accent: var(--accent);
+    --color-accent-foreground: var(--accent-foreground);
+
+    --color-destructive: var(--destructive);
+    --color-destructive-foreground: var(--destructive-foreground);
+
+    --color-border: var(--border);
+    --color-input: var(--input);
+    --color-ring: var(--ring);
+
+    --color-chart-1: var(--chart-1);
+    --color-chart-2: var(--chart-2);
+    --color-chart-3: var(--chart-3);
+    --color-chart-4: var(--chart-4);
+    --color-chart-5: var(--chart-5);
+
+    --color-sidebar: var(--sidebar);
+    --color-sidebar-foreground: var(--sidebar-foreground);
+    --color-sidebar-primary: var(--sidebar-primary);
+    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+    --color-sidebar-accent: var(--sidebar-accent);
+    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+    --color-sidebar-border: var(--sidebar-border);
+    --color-sidebar-ring: var(--sidebar-ring);
+}
+
+/*
+ * Brass & slate theme (adapted from the supplied Filament theme):
+ * warm surfaces, brass primary, hairline warm borders, 3px radius.
+ */
+:root {
+    --background: #edeae4; /* theme-body-bg */
+    --foreground: #3a362e; /* theme-slate */
+    --card: #ffffff; /* theme-surface-card */
+    --card-foreground: #3a362e;
+    --popover: #ffffff;
+    --popover-foreground: #3a362e;
+    --primary: #a8872a; /* theme-brass */
+    --primary-foreground: #ffffff;
+    --secondary: #f2f0eb; /* theme-surface-dim */
+    --secondary-foreground: #3a362e;
+    --muted: #f2f0eb;
+    --muted-foreground: #635d52; /* theme-slate-dim */
+    --accent: #eae7e0; /* theme-surface-inset */
+    --accent-foreground: #3a362e;
+    --destructive: oklch(0.577 0.245 27.325);
+    --destructive-foreground: oklch(0.577 0.245 27.325);
+    --border: rgb(60 56 48 / 0.16); /* theme-border-mid */
+    --input: rgb(60 56 48 / 0.24); /* theme-border-heavy */
+    --ring: rgb(168 135 42 / 0.45);
+    --chart-1: #a8872a;
+    --chart-2: #635d52;
+    --chart-3: #c4a94d;
+    --chart-4: #8e7222;
+    --chart-5: #9c958a;
+    --radius: 3px;
+    --sidebar: #f2f0eb;
+    --sidebar-foreground: #3a362e;
+    --sidebar-primary: #a8872a;
+    --sidebar-primary-foreground: #ffffff;
+    --sidebar-accent: #eae7e0;
+    --sidebar-accent-foreground: #3a362e;
+    --sidebar-border: rgb(60 56 48 / 0.24);
+    --sidebar-ring: rgb(168 135 42 / 0.45);
+
+    /* Raw theme tokens (for custom utilities below) */
+    --theme-brass: #a8872a;
+    --theme-border-heavy: rgb(60 56 48 / 0.24);
+    --cb-color: rgb(168 135 42 / 0.28);
+    --cb-size: 22px;
+    --cb-weight: 1px;
+    --cb-offset: 7px;
+}
+
+.dark {
+    --background: #0d0c0a;
+    --foreground: #d4cfc4;
+    --card: #1a1815;
+    --card-foreground: #d4cfc4;
+    --popover: #1a1815;
+    --popover-foreground: #d4cfc4;
+    --primary: #c9a43a;
+    --primary-foreground: #13110e;
+    --secondary: #0d0c0a;
+    --secondary-foreground: #d4cfc4;
+    --muted: #13110e;
+    --muted-foreground: #8e887c;
+    --accent: #0a0908;
+    --accent-foreground: #d4cfc4;
+    --destructive: oklch(0.396 0.141 25.723);
+    --destructive-foreground: oklch(0.637 0.237 25.331);
+    --border: rgb(255 255 255 / 0.08);
+    --input: rgb(255 255 255 / 0.12);
+    --ring: rgb(201 164 58 / 0.4);
+    --chart-1: #c9a43a;
+    --chart-2: #d4cfc4;
+    --chart-3: #b89430;
+    --chart-4: #8e887c;
+    --chart-5: #daba5e;
+    --sidebar: #0d0c0a;
+    --sidebar-foreground: #d4cfc4;
+    --sidebar-primary: #c9a43a;
+    --sidebar-primary-foreground: #13110e;
+    --sidebar-accent: #0a0908;
+    --sidebar-accent-foreground: #d4cfc4;
+    --sidebar-border: rgb(255 255 255 / 0.12);
+    --sidebar-ring: rgb(201 164 58 / 0.4);
+
+    --theme-brass: #c9a43a;
+    --theme-border-heavy: rgb(255 255 255 / 0.12);
+    --cb-color: rgb(201 164 58 / 0.18);
+}
+
+@layer base {
+    * {
+        @apply border-border outline-ring/50;
+    }
+
+    body {
+        @apply bg-background text-foreground;
+    }
+
+    /* Solid (non-transparent) form fields and tables everywhere */
+    input:not([type='checkbox']):not([type='radio']),
+    select,
+    textarea {
+        background-color: var(--card);
+    }
+
+    table {
+        background-color: var(--card);
+    }
+
+    @media print {
+        input,
+        select,
+        textarea,
+        table,
+        .corner-frame {
+            background-color: transparent !important;
+        }
+    }
+}
+
+@layer components {
+    /*
+     * Ornate corner brackets (from the supplied theme): a masked
+     * hairline frame showing only the four corners, inset by
+     * --cb-offset. Apply to stat/report cards.
+     */
+    .corner-frame {
+        position: relative;
+        background-color: var(--card);
+    }
+
+    .corner-frame::before {
+        content: '';
+        position: absolute;
+        top: var(--cb-offset);
+        right: var(--cb-offset);
+        bottom: var(--cb-offset);
+        left: var(--cb-offset);
+        border: var(--cb-weight) solid var(--cb-color);
+        pointer-events: none;
+        z-index: 1;
+        -webkit-mask-image:
+            linear-gradient(#000, #000), linear-gradient(#000, #000),
+            linear-gradient(#000, #000), linear-gradient(#000, #000);
+        -webkit-mask-position:
+            0 0,
+            100% 0,
+            0 100%,
+            100% 100%;
+        -webkit-mask-size: var(--cb-size) var(--cb-size);
+        -webkit-mask-repeat: no-repeat;
+        mask-image:
+            linear-gradient(#000, #000), linear-gradient(#000, #000),
+            linear-gradient(#000, #000), linear-gradient(#000, #000);
+        mask-position:
+            0 0,
+            100% 0,
+            0 100%,
+            100% 100%;
+        mask-size: var(--cb-size) var(--cb-size);
+        mask-repeat: no-repeat;
+    }
+}

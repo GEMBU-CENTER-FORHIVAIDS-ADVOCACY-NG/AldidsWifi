@@ -1,0 +1,9 @@
+[Unit]
+Description=AldidsWifi scheduler (one-shot, driven by timer)
+After=network.target
+
+[Service]
+Type=oneshot
+User=www-data
+WorkingDirectory=/var/www/aldidswifi
+ExecStart=/usr/bin/php /var/www/aldidswifi/artisan schedule:run

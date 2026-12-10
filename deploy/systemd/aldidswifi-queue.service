@@ -1,0 +1,14 @@
+[Unit]
+Description=AldidsWifi queue worker
+After=network.target mysql.service redis-server.service
+
+[Service]
+Type=simple
+User=www-data
+WorkingDirectory=/var/www/aldidswifi
+ExecStart=/usr/bin/php /var/www/aldidswifi/artisan queue:work --tries=3 --timeout=120
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
