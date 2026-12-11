@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Concerns\HasTeams;
+use App\Notifications\ThemedResetPassword;
 use App\Services\EmailOtpService;
 use Database\Factories\UserFactory;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
@@ -51,6 +52,15 @@ class User extends Authenticatable implements MustVerifyEmail, PasskeyUser
     public function sendEmailVerificationNotification(): void
     {
         app(EmailOtpService::class)->send($this);
+    }
+
+    /**
+     * Password resets use the themed AldidsWifi email instead of
+     * Laravel's default mail template.
+     */
+    public function sendPasswordResetNotification(#[\SensitiveParameter] $token): void
+    {
+        $this->notify(new ThemedResetPassword($token));
     }
 
     /**
